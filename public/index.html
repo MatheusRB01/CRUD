@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Funcionários - Node.js + MySQL</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Gerenciamento de Funcionários</h1>
+    
+    <!-- CRIAR -->
+    <div class="card">
+      <h2>➕ Novo Funcionário</h2>
+      <form id="form-criar">
+        <div class="form-group">
+          <label for="nome">Nome Completo:</label>
+          <input type="text" id="nome" placeholder="João Silva" required>
+        </div>
+        <div class="form-group">
+          <label for="cargo">Cargo:</label>
+          <input type="text" id="cargo" placeholder="Desenvolvedor" required>
+        </div>
+        <div class="form-group">
+          <label for="salario">Salário (R$):</label>
+          <input type="number" id="salario" step="0.01" min="0" placeholder="5000.00">
+        </div>
+        <button type="submit">👤 Criar Funcionário</button>
+      </form>
+    </div>
+
+    <!-- LISTAR -->
+    <div class="card">
+      <div class="card-header">
+        <h2>👥 Lista de Funcionários</h2>
+        <button id="btn-listar">🔄 Atualizar Lista</button>
+      </div>
+      <ul id="lista-funcionarios">
+        <li>Carregando funcionários...</li>
+      </ul>
+    </div>
+
+    <!-- EDITAR -->
+    <div class="card">
+      <h2>✏️ Editar Funcionário</h2>
+      <form id="form-editar">
+        <div class="form-group">
+          <label for="edit-id">ID do Funcionário:</label>
+          <input type="number" id="edit-id" placeholder="1" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-nome">Nome:</label>
+          <input type="text" id="edit-nome">
+        </div>
+        <div class="form-group">
+          <label for="edit-cargo">Cargo:</label>
+          <input type="text" id="edit-cargo">
+        </div>
+        <div class="form-group">
+          <label for="edit-salario">Salário (R$):</label>
+          <input type="number" id="edit-salario" step="0.01">
+        </div>
+        <button type="submit">💾 Atualizar</button>
+      </form>
+    </div>
+
+    <!-- DELETAR -->
+    <div class="card">
+      <h2>🗑️ Remover Funcionário</h2>
+      <form id="form-deletar">
+        <div class="form-group">
+          <label for="delete-id">ID do Funcionário:</label>
+          <input type="number" id="deletar-id" placeholder="1" required>
+        </div>
+        <button type="submit" class="danger">❌ Deletar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ✅ ORDEM CORRETA: API PRIMEIRO, MAIN DEPOIS -->
+  <script type="module" src="js/api-funcionarios.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
